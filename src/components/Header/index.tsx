@@ -1,89 +1,60 @@
-import { useState } from "react";
-import { Row, Col, Drawer } from "antd";
-import { withTranslation, TFunction } from "react-i18next";
-import Container from "../../common/Container";
-import { SvgIcon } from "../../common/SvgIcon";
-import { Button } from "../../common/Button";
-import {
-  HeaderSection,
-  LogoContainer,
-  Burger,
-  NotHidden,
-  Menu,
-  CustomNavLinkSmall,
-  Label,
-  Outline,
-  Span,
-} from "./styles";
+// src/components/layout/Header.tsx
+import React from 'react';
+import styled from 'styled-components';
+import { COLORS } from '../../styles/global';
+import { Link } from 'react-router-dom';
 
-const Header = ({ t }: { t: TFunction }) => {
-  const [visible, setVisibility] = useState(false);
+const Wrapper = styled.header`
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: ${COLORS.white};
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+`;
 
-  const toggleButton = () => {
-    setVisibility(!visible);
-  };
+const Inner = styled.div`
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+`;
 
-  const MenuItem = () => {
-    const scrollTo = (id: string) => {
-      const element = document.getElementById(id) as HTMLDivElement;
-      element.scrollIntoView({
-        behavior: "smooth",
-      });
-      setVisibility(false);
-    };
-    return (
-      <>
-        <CustomNavLinkSmall onClick={() => scrollTo("about")}>
-          <Span>{t("About")}</Span>
-        </CustomNavLinkSmall>
-        <CustomNavLinkSmall onClick={() => scrollTo("mission")}>
-          <Span>{t("Mission")}</Span>
-        </CustomNavLinkSmall>
-        <CustomNavLinkSmall onClick={() => scrollTo("product")}>
-          <Span>{t("Product")}</Span>
-        </CustomNavLinkSmall>
-        <CustomNavLinkSmall
-          style={{ width: "180px" }}
-          onClick={() => scrollTo("contact")}
-        >
-          <Span>
-            <Button>{t("Contact")}</Button>
-          </Span>
-        </CustomNavLinkSmall>
-      </>
-    );
-  };
+const Logo = styled.div`
+  font-weight:800;
+  color: ${COLORS.darkGreen};
+  font-size: 20px;
+`;
 
+const Nav = styled.nav`
+  display:flex;
+  gap: 22px;
+  align-items:center;
+`;
+
+const ContactBtn = styled(Link)`
+  background:${COLORS.lightGreen};
+  color: ${COLORS.white};
+  padding: 10px 14px;
+  border-radius:6px;
+  font-weight:600;
+`;
+
+export default function Header(){
   return (
-    <HeaderSection>
-      <Container>
-        <Row justify="space-between">
-          <LogoContainer to="/" aria-label="homepage">
-            <SvgIcon src="logo.svg" width="101px" height="64px" />
-          </LogoContainer>
-          <NotHidden>
-            <MenuItem />
-          </NotHidden>
-          <Burger onClick={toggleButton}>
-            <Outline />
-          </Burger>
-        </Row>
-        <Drawer closable={false} open={visible} onClose={toggleButton}>
-          <Col style={{ marginBottom: "2.5rem" }}>
-            <Label onClick={toggleButton}>
-              <Col span={12}>
-                <Menu>Menu</Menu>
-              </Col>
-              <Col span={12}>
-                <Outline />
-              </Col>
-            </Label>
-          </Col>
-          <MenuItem />
-        </Drawer>
-      </Container>
-    </HeaderSection>
+    <Wrapper>
+      <Inner>
+        <Logo>
+          <Link to="/">Code Nest</Link>
+        </Logo>
+        <Nav>
+          <Link to="/services">Services</Link>
+          <Link to="/portfolio">Portfolio</Link>
+          <Link to="/about">About</Link>
+          <ContactBtn to="/contact">Contact Us</ContactBtn>
+        </Nav>
+      </Inner>
+    </Wrapper>
   );
-};
-
-export default withTranslation()(Header);
+}

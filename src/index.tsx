@@ -1,13 +1,16 @@
-import { BrowserRouter } from "react-router-dom";
-import ReactDOM from "react-dom";
-import 'antd/dist/antd.min.css';
+// src/index.tsx
+import React from 'react';
+import ReactDOM from 'react-dom';
+import App from './App';
+import { GlobalStyle } from './styles/global';
+import { BrowserRouter } from 'react-router-dom';
 
-import Router from "./router";
-
-const App = () => (
-  <BrowserRouter>
-    <Router />
-  </BrowserRouter>
+ReactDOM.render(
+  <React.StrictMode>
+    <BrowserRouter>
+      <GlobalStyle />
+      <App />
+    </BrowserRouter>
+  </React.StrictMode>,
+  document.getElementById('root')
 );
-
-ReactDOM.render(<App />, document.getElementById("root"));

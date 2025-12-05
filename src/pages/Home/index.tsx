@@ -1,63 +1,34 @@
-import { lazy } from "react";
-import IntroContent from "../../content/IntroContent.json";
-import MiddleBlockContent from "../../content/MiddleBlockContent.json";
-import AboutContent from "../../content/AboutContent.json";
-import MissionContent from "../../content/MissionContent.json";
-import ProductContent from "../../content/ProductContent.json";
-import ContactContent from "../../content/ContactContent.json";
+// src/pages/Home/index.tsx
+import React from 'react';
+import styled from 'styled-components';
+import Hero from '../../components/sections/Hero';
+import Services from '../../components/sections/Services';
+import CaseStudies from '../../components/sections/CaseStudies';
+import ContactForm from '../../components/sections/ContactForm';
 
-const Contact = lazy(() => import("../../components/ContactForm"));
-const MiddleBlock = lazy(() => import("../../components/MiddleBlock"));
-const Container = lazy(() => import("../../common/Container"));
-const ScrollToTop = lazy(() => import("../../common/ScrollToTop"));
-const ContentBlock = lazy(() => import("../../components/ContentBlock"));
+const Page = styled.main`
+  overflow-x:hidden;
+`;
 
-const Home = () => {
+const SectionWrap = styled.section`
+  max-width:1200px;
+  margin: 0 auto;
+  padding: 60px 20px;
+`;
+
+export default function Home(){
   return (
-    <Container>
-      <ScrollToTop />
-      <ContentBlock
-        direction="right"
-        title={IntroContent.title}
-        content={IntroContent.text}
-        button={IntroContent.button}
-        icon="developer.svg"
-        id="intro"
-      />
-      <MiddleBlock
-        title={MiddleBlockContent.title}
-        content={MiddleBlockContent.text}
-        button={MiddleBlockContent.button}
-      />
-      <ContentBlock
-        direction="left"
-        title={AboutContent.title}
-        content={AboutContent.text}
-        section={AboutContent.section}
-        icon="graphs.svg"
-        id="about"
-      />
-      <ContentBlock
-        direction="right"
-        title={MissionContent.title}
-        content={MissionContent.text}
-        icon="product-launch.svg"
-        id="mission"
-      />
-      <ContentBlock
-        direction="left"
-        title={ProductContent.title}
-        content={ProductContent.text}
-        icon="waving.svg"
-        id="product"
-      />
-      <Contact
-        title={ContactContent.title}
-        content={ContactContent.text}
-        id="contact"
-      />
-    </Container>
+    <Page>
+      <Hero />
+      <SectionWrap>
+        <Services />
+      </SectionWrap>
+      <SectionWrap>
+        <CaseStudies />
+      </SectionWrap>
+      <SectionWrap>
+        <ContactForm />
+      </SectionWrap>
+    </Page>
   );
-};
-
-export default Home;
+}
