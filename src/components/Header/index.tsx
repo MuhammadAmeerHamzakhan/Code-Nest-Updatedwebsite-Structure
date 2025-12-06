@@ -41,19 +41,23 @@ const ContactBtn = styled(Link)`
   font-weight:600;
 `;
 
-export default function Header(){
+export default function Header() {
   return (
     <Wrapper>
       <Inner>
         <Logo>
           <Link to="/">Code Nest</Link>
         </Logo>
+
         <Nav>
-          <Link to="/services">Services</Link>
-          <Link to="/portfolio">Portfolio</Link>
-          <Link to="/about">About</Link>
-          <ContactBtn to="/contact">Contact Us</ContactBtn>
-        </Nav>
+  <Link to="/services">Services</Link>
+  <Link to="/challenges">Challenges</Link>
+  <Link to="/portfolio">Portfolio</Link>
+  <Link to="/about">About</Link>
+  <ContactBtn to="/contact">Contact Us</ContactBtn>
+</Nav>
+
+
       </Inner>
     </Wrapper>
   );

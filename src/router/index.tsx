@@ -12,14 +12,20 @@ const Router = () => {
       <Header />
 
       <Switch>
-        {routes.map((routeItem) => (
-          <Route
-            key={routeItem.component}
-            path={routeItem.path}
-            exact={routeItem.exact}
-            component={lazy(() => import(`../pages/${routeItem.component}`))}
-          />
-        ))}
+        {routes.map((routeItem) => {
+          const Page = lazy(() =>
+            import(`../pages/${routeItem.component}`)
+          );
+
+          return (
+            <Route
+              key={routeItem.path}
+              path={routeItem.path}
+              exact={routeItem.exact}
+              component={Page}
+            />
+          );
+        })}
       </Switch>
 
       <Footer />
