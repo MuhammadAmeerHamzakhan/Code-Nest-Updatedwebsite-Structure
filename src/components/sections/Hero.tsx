@@ -1,88 +1,127 @@
 // src/components/sections/Hero.tsx
-import React from 'react';
-import styled from 'styled-components';
-import { motion } from 'framer-motion';
-import { COLORS } from '../../styles/global';
-import heroImg from '../../assets/images/hero-bg.jpg';
+import React from "react";
+import styled from "styled-components";
+import { motion } from "framer-motion";
+import { COLORS } from "../../styles/global";
+import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 
 const HeroWrap = styled.section`
-  min-height: 68vh;
+  min-height: 80vh;
   display: flex;
   align-items: center;
-  background: #2b945f; /* Light Green */
-  color: ${COLORS.white};
   position: relative;
-  padding: 80px 20px;
+  padding: 105px 20px;
+  overflow: hidden;
+
+  background: linear-gradient(135deg, #2b945f 0%, #1d6d45 100%);
 `;
 
 const Inner = styled.div`
-  max-width:1200px;
+  max-width: 1300px;
   margin: 0 auto;
-  display:flex;
-  gap:40px;
-  align-items:center;
-  justify-content:space-between;
+  display: flex;
+  gap: 60px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
 `;
 
 const Left = styled.div`
-  flex:1;
+  flex: 1;
 `;
 
-const Title = styled.h1`
-  font-size: clamp(32px, 6vw, 72px);
-  line-height: 1;
-  margin:0;
-  font-weight:800;
+const Title = styled(motion.h1)`
+  font-size: clamp(40px, 6vw, 84px);
+  line-height: 1.05;
+  margin: 0;
+  font-weight: 900;
+  color: ${COLORS.white};
 `;
 
-const Subtitle = styled.p`
-  color: rgba(255,255,255,0.9);
-  max-width:520px;
-  margin-top:18px;
+const Subtitle = styled(motion.p)`
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 540px;
+  margin-top: 22px;
+  font-size: 20px;
+  line-height: 1.6;
 `;
 
-const CTA = styled.a`
-  display:inline-block;
-  margin-top:28px;
-  background:${COLORS.lightGreen};
-  color:${COLORS.white};
-  padding:12px 16px;
-  border-radius:8px;
-  font-weight:700;
+const CTA = styled(motion.a)`
+  display: inline-block;
+  margin-top: 32px;
+  background: ${COLORS.lightGreen};
+  color: ${COLORS.white};
+  padding: 15px 22px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 17px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  border: 2px solid transparent;
+
+  &:hover {
+    background: white;
+    color: #207549;
+    border-color: white;
+    transform: scale(1.06);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+  }
 `;
 
 const Right = styled.div`
-  width: 420px;
-  max-width:40%;
-  opacity:0.95;
+  width: 560px;        /* ⬅️ INCREASED FROM 430px */
+  max-width: 48%;
+  position: relative;
 `;
 
-const ImageBox = styled.div`
-  background-image: url(${heroImg});
-  background-size: cover;
-  background-position: center;
-  height: 260px;
-  border-radius: 8px;
-  box-shadow: 0 20px 40px rgba(12,55,64,0.25);
-`;
-
-export default function Hero(){
+export default function Hero() {
   return (
     <HeroWrap>
       <Inner>
         <Left>
-          <motion.div initial={{opacity:0, x:-20}} animate={{opacity:1, x:0}} transition={{duration:0.6}}>
-            <Title>Simplifying your toughest tech challenges</Title>
-            <Subtitle>
-              Welcome to Code Nest - your growth partner in web development, app solutions and digital marketing.
-            </Subtitle>
-            <CTA href="#contact">Get a Free Quote</CTA>
-          </motion.div>
+          <Title
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+          >
+            Simplifying your toughest tech challenges
+          </Title>
+
+          <Subtitle
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+          >
+            Welcome to Code Nest, your growth partner in web development,
+            app solutions and digital transformation.
+          </Subtitle>
+
+          <CTA
+            href="#contact"
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.35 }}
+            whileHover={{ scale: 1.07 }}
+            whileTap={{ scale: 0.94 }}
+          >
+            Get a Free Quote
+          </CTA>
         </Left>
+
         <Right>
-          <motion.div initial={{scale:0.98}} animate={{scale:1}} transition={{duration:0.6}}>
-            <ImageBox />
-          </motion.div>
+          {/* ⬅️ BIGGER LOTTIE WRAPPER */}
+          <div
+            style={{
+              width: "560px",   // ⬅️ Updated size
+              height: "560px",  // ⬅️ Updated size
+            }}
+          >
+            <DotLottieReact
+              src="https://lottie.host/a348fa15-4dce-447b-a974-b58294cb4864/1eQUnUkI3U.lottie"
+              loop
+              autoplay
+            />
+          </div>
         </Right>
       </Inner>
     </HeroWrap>

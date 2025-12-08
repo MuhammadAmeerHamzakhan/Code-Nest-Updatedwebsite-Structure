@@ -1,18 +1,46 @@
-// src/App.tsx
-import React from 'react';
-import { Switch, Route } from 'react-router-dom';
-import Home from './pages/Home';
-import Header from './components/Header';
-import Footer from './components/Footer';
+import React from "react";
+import { Switch, Route } from "react-router-dom";
+
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+
+import Home from "./pages/Home";
+import Challenges from "./pages/Challenges";
+import ServicesPage from "./pages/Services";
+import About from "./pages/About";
+import Industries from "./components/sections/Industries";
+import CaseStudies from "./components/sections/CaseStudies";
 
 const App: React.FC = () => {
   return (
     <>
       <Header />
+
       <Switch>
+
+        {/* HOME */}
         <Route exact path="/" component={Home} />
-        {/* Add other routes (About, Services, Portfolio) as needed */}
+
+        {/* HOME WITH SCROLL TARGET */}
+        <Route
+          exact
+          path="/go/:section"
+          render={({ match }) => (
+            <Home scrollTo={match.params.section} />
+          )}
+        />
+
+        {/* CHALLENGES PAGE */}
+        <Route exact path="/challenges" component={Challenges} />
+        <Route exact path="./" component={CaseStudies} />
+
+        {/* OPTIONAL PAGES */}
+        <Route exact path="/services" component={ServicesPage} />
+        <Route exact path="/about" component={About} />
+        <Route exact path="/industries" component={Industries} />
+
       </Switch>
+
       <Footer />
     </>
   );

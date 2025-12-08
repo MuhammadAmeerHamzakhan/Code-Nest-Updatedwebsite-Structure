@@ -20,7 +20,7 @@ const Card = styled.div`
   display:flex;
   flex-direction:column;
   justify-content:flex-end;
-  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.35) 100%);
+  background: #2d9163;
 `;
 
 export default function CaseStudies(){

@@ -1,4 +1,3 @@
-// src/pages/Home/index.tsx
 import React from "react";
 import styled from "styled-components";
 
@@ -6,7 +5,8 @@ import Hero from "../../components/sections/Hero";
 import Services from "../../components/sections/Services";
 import CaseStudies from "../../components/sections/CaseStudies";
 import ContactForm from "../../components/sections/ContactForm";
-import Challenges from "../Challenges"; // ✅ Your Challenges page used as a section
+import Challenges from "../Challenges";
+import Industries from "../../components/sections/Industries";
 
 const Page = styled.main`
   overflow-x: hidden;
@@ -18,31 +18,50 @@ const SectionWrap = styled.section`
   padding: 60px 20px;
 `;
 
-export default function Home() {
+interface HomeProps {
+  scrollTo?: string;
+}
+
+export default function Home({ scrollTo }: HomeProps) {
+  React.useEffect(() => {
+    if (!scrollTo) return;
+    const el = document.getElementById(scrollTo);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  }, [scrollTo]);
+
   return (
     <Page>
+
       {/* HERO SECTION */}
-      <Hero />
+      <div id="hero">
+        <Hero />
+      </div>
 
       {/* SERVICES SECTION */}
-      <SectionWrap>
+      <SectionWrap id="services">
         <Services />
       </SectionWrap>
 
-      {/* CHALLENGES SECTION (NEW) */}
-      <SectionWrap>
+      {/* CHALLENGES */}
+      <div id="challenges">
         <Challenges />
-      </SectionWrap>
+      </div>
+
+      {/* INDUSTRIES */}
+      <div id="industries">
+        <Industries />
+      </div>
 
       {/* CASE STUDIES */}
-      <SectionWrap>
+      <SectionWrap id="case-studies">
         <CaseStudies />
       </SectionWrap>
 
       {/* CONTACT FORM */}
-      <SectionWrap>
+      <SectionWrap id="contact">
         <ContactForm />
       </SectionWrap>
+
     </Page>
   );
 }
